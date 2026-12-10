@@ -2,100 +2,59 @@
 <html lang="mg">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAHAFANTATRA-AI</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-body{font-family:Arial;margin:0;background:#f0f4ff;color:#222}
-header{background:#4a00e0;color:#fff;padding:18px;text-align:center}
-header h1{margin:0;font-size:24px} header p{margin:5px 0 0;opacity:.9}
-.tabs{display:flex;background:#fff;position:sticky;top:0}
-.tabs button{flex:1;padding:14px;border:0;background:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-.tabs button.active{background:#4a00e0;color:#fff}
-.page{display:none;padding:16px;max-width:600px;margin:auto}
-.page.active{display:block}
-.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;box-sizing:border-box}
-button.send{background:#4a00e0;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-size:16px;width:100%;margin-top:8px}
-.msg{padding:10px;border-radius:10px;margin:8px 0}
-.me{background:#d9e8ff;text-align:right}
-.ai{background:#e8e0ff}
-.opt{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:16px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0f172a;color:white;height:100dvh;display:flex;flex-direction:column}
+header{background:#1e293b;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header .logo{width:38px;height:38px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+header b{font-size:17px} header small{color:#94a3b8;display:block;font-size:12px}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:85%;padding:12px 15px;border-radius:18px;line-height:1.5;font-size:15px;white-space:pre-wrap}
+.user{background:#2563eb;align-self:flex-end}
+.bot{background:#1e293b;align-self:flex-start;border:1px solid #334155}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+.chips button{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:7px 12px;border-radius:20px;font-size:13px}
+.input-area{display:flex;gap:8px;padding:12px;background:#1e293b}
+input{flex:1;padding:13px 15px;border-radius:25px;border:1px solid #334155;background:#0f172a;color:white;outline:none;font-size:15px}
+#send{background:#22c55e;border:none;width:48px;height:48px;border-radius:50%;font-size:20px}
 </style>
 </head>
 <body>
-<header><h1>🧠 MAHAFANTATRA-AI</h1><p>Projet IA Malagasy - Mianatra sy mahafantatra</p></header>
-<div class="tabs">
-<button id="t1" class="active" onclick="show('p1','t1')">💬 Resaka</button>
-<button id="t2" onclick="show('p2','t2')">📚 Lesona</button>
-<button id="t3" onclick="show('p3','t3')">🎯 Quiz</button>
+<header><div class="logo">🧠</div><div><b>MAHAFANTATRA-AI</b><small>En ligne • Mianara amin'ny teny Malagasy</small></div></header>
+<div id="chat"></div>
+<div class="chips">
+<button onclick="ask('Inona ny renivohitr\'i Madagasikara?')">🏛️ Renivohitra</button>
+<button onclick="ask('Inona ny AI?')">🤖 Inona ny AI?</button>
+<button onclick="ask('5 + 5 = ?')">➗ Matematika</button>
+<button onclick="ask('Iza no filoha any Chine?')">🇨🇳 Filoha Chine</button>
 </div>
-
-<div id="p1" class="page active">
-<div class="card"><b>Anontanio aho zavatra!</b><p>Ohatra: "Inona ny renivohitr'i Madagasikara?" na "Inona ny 5+5?"</p>
-<div id="chat"><div class="msg ai">Salama! Izaho MAHAFANTATRA-AI. Anontanio aho! 👋</div></div>
-<input id="q" placeholder="Soraty eto ny fanontanianao...">
-<button class="send" onclick="ask()">Alefaso ➤</button></div>
+<div class="input-area">
+<input id="input" placeholder="Anontanio ahy..." onkeypress="if(event.key==='Enter')send()">
+<button id="send" onclick="send()">➤</button>
 </div>
-
-<div id="p2" class="page">
-<div class="card"><b>📚 Lesona</b>
-<select id="lesson" onchange="loadLesson()">
-<option value="maths">Maths - Fanisana</option>
-<option value="malagasy">Teny Malagasy</option>
-<option value="francais">Français</option>
-<option value="histoire">Histoire - Madagasikara</option>
-<option value="geo">Géographie</option>
-</select>
-<div id="lessonText" style="margin-top:12px"></div></div>
-</div>
-
-<div id="p3" class="page">
-<div class="card"><b>🎯 Quiz</b><p id="score">Isa: 0 / 0</p>
-<div id="quiz"></div>
-<button class="send" onclick="nextQ()">Fanontaniana manaraka ➤</button></div>
-</div>
-
 <script>
-function show(p,t){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(e=>e.classList.remove('active'));document.getElementById(p).classList.add('active');document.getElementById(t).classList.add('active');}
-function ask(){
-let q=document.getElementById('q').value.trim(); if(!q) return;
-let chat=document.getElementById('chat');
-chat.innerHTML+=`<div class="msg me">${q}</div>`;
-let a=answer(q.toLowerCase());
-chat.innerHTML+=`<div class="msg ai">${a}</div>`;
-document.getElementById('q').value=''; chat.scrollTop=chat.scrollHeight;
-}
-function answer(q){
-if(q.includes('renivohi')) return "Ny renivohitr'i Madagasikara dia Antananarivo. 🏛️";
-if(q.includes('salama')||q.includes('bonjour')) return "Salama! Faly mahafantatra anao! Inona no azoko ampianarina anao androany?";
-if(q.includes('iza ianao')||q.includes('anarana')) return "Izaho MAHAFANTATRA-AI, projet IA Malagasy nataon'i Nomentsoahajaniana. 🇲🇬";
-if(q.includes('+')){try{let p=q.match(/(\d+)\s*\+\s*(\d+)/); if(p) return `Ny valiny dia ${parseInt(p[1])+parseInt(p[2])}. ✅`;}catch(e){}}
-if(q.includes('-')){try{let p=q.match(/(\d+)\s*-\s*(\d+)/); if(p) return `Ny valiny dia ${parseInt(p[1])-parseInt(p[2])}. ✅`;}catch(e){}}
-if(q.includes('*')||q.includes('x')){try{let p=q.match(/(\d+)\s*[x*]\s*(\d+)/); if(p) return `Ny valiny dia ${parseInt(p[1])*parseInt(p[2])}. ✅`;}catch(e){}}
-if(q.includes('madagasikara')) return "Madagasikara dia nosy lehibe any Afrika, malaza @ lemur sy vanille. Miteny Malagasy ny mponina. 🇲🇬";
-if(q.includes('misaotra')) return "Tsy misy fisaorana! Faly aho nanampy anao. 😊";
-return "Fanontaniana tsara! Andramo anontanio momba ny renivohitra, Madagasikara, na kajy toy ny 5+5. Afaka mianatra @ Lesona sy Quiz koa ianao!";
-}
-let lessons={
-maths:"<h3>Maths - Fanisana</h3><p><b>Fanampiana:</b> 2 + 3 = 5</p><p><b>Fanalana:</b> 7 - 2 = 5</p><p><b>Fampitomboana:</b> 3 x 4 = 12</p><p><b>Fizarana:</b> 10 / 2 = 5</p><p>Andramo @ Resaka: soraty 5+5</p>",
-malagasy:"<h3>Teny Malagasy</h3><p><b>Salama</b> = Bonjour</p><p><b>Misaotra</b> = Merci</p><p><b>Veloma</b> = Au revoir</p><p><b>Fianarana</b> = Étude</p><p><b>Fahalalana</b> = Connaissance</p>",
-francais:"<h3>Français</h3><p><b>Bonjour</b> = Salama</p><p><b>Merci</b> = Misaotra</p><p><b>École</b> = Sekoly</p><p><b>Livre</b> = Boky</p><p><b>Apprendre</b> = Mianatra</p>",
-histoire:"<h3>Histoire</h3><p>Madagasikara dia nahazo fahaleovantena tamin'ny <b>26 Jona 1960</b>.</p><p>Ny mpanjaka malaza: <b>Andrianampoinimerina</b> sy <b>Ranavalona I</b>.</p>",
-geo:"<h3>Géographie</h3><p><b>Renivohitra:</b> Antananarivo</p><p><b>Nosy:</b> Nosy Be, Sainte-Marie</p><p><b>Renirano lehibe:</b> Tsiribihina, Betsiboka</p>"
-};
-function loadLesson(){document.getElementById('lessonText').innerHTML=lessons[document.getElementById('lesson').value];}
-loadLesson();
-let quizData=[
-{q:"Inona ny renivohitr'i Madagasikara?",o:["Toamasina","Antananarivo","Fianarantsoa"],a:1},
-{q:"2 + 3 = ?",o:["4","6","5"],a:2},
-{q:"Inona no dikan'ny 'Misaotra' @ Français?",o:["Bonjour","Merci","Au revoir"],a:1},
-{q:"Rahoviana ny fahaleovantenan'i Madagasikara?",o:["1960","1975","1950"],a:0},
-{q:"3 x 4 = ?",o:["12","10","7"],a:0}
-];
-let qi=0,ok=0,total=0;
-function nextQ(){if(qi>=quizData.length){qi=0;} let d=quizData[qi]; let h=`<h3>${d.q}</h3>`; d.o.forEach((o,i)=>{h+=`<button class="opt" onclick="check(${i},${d.a},this)">${o}</button>`}); document.getElementById('quiz').innerHTML=h;}
-function check(i,a,btn){total++; if(i==a){ok++; btn.style.background="#c8ffcc"; btn.innerHTML+=" ✅";}else{btn.style.background="#ffc8c8"; btn.innerHTML+=" ❌";} document.getElementById('score').innerText=`Isa: ${ok} / ${total}`; qi++;}
-nextQ();
-</script>
-</body>
-  </html>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+const chat=document.getElementById('chat');
+const input=document.getElementById('input');
+function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function ask(q){input.value=q;send()}
+addMsg("Salama! 👋 Izaho MAHAFANTATRA-AI.\n\nAnontanio ahy na inona na inona: lesona, renivohitra, filoha, matematika, siansa, tantara...","bot");
+function getAnswer(q){
+q=q.toLowerCase();
+if(q.includes("salama")||q.includes("bonjour")||q.includes("hello")) return "Salama! 😊 Faly mahita anao. Inona no tianao ho fantatra androany?";
+if(q.includes("iza ianao")||q.includes("anarana")) return "Izaho MAHAFANTATRA-AI, namana hanampy anao hianatra amin'ny teny Malagasy. 🧠";
+if(q.includes("madagasikara")&&q.includes("renivohitra")) return "Ny renivohitr'i Madagasikara dia ANTANANARIVO. 🇲🇬 Renivohitra lehibe indrindra eto Madagasikara izy.";
+if(q.includes("france")) return "Ny renivohitr'i France dia PARIS. 🇫🇷 Tanàna malaza amin'ny Tour Eiffel.";
+if(q.includes("chine")||q.includes("china")){if(q.includes("filoha")||q.includes("president")) return "Ny filoha any Chine dia XI JINPING. 🇨🇳 Filoha nanomboka tamin'ny 2013 izy."; return "Ny renivohitr'i Chine dia BEIJING. 🇨🇳 Firenena be mponina indrindra faharoa eran-tany."}
+if(q.includes("usa")||q.includes("amerique")) return "Ny renivohitr'i USA dia WASHINGTON D.C. 🇺🇸";
+if(q.includes("ai")) return "Ny AI dia teknolojia mampianatra ny solosaina hieritreritra otrany olombelona. Ohatra: ChatGPT, Gemini. 🤖";
+if(q.includes("biby")||q.includes("varika")) return "Ny varika dia biby tsy hita afa-tsy eto Madagasikara! 🐒 Misy karazany 100 mahery.";
+let m=q.match(/(\d+)\s*([\+\-\*\/x])\s*(\d+)/);
+if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2],r=op==='+'?a+b:op==='-'?a-b:op==='*'||op==='x'?a*b:a/b;return `Valiny: ${a} ${op} ${b} = ${r} ✅`}
+if(q.includes("misaotra")||q.includes("merci")) return "Tsy misy fisaorana! 😊 Anontanio foana raha misy tsy azo.";
+return "
