@@ -1,20 +1,19 @@
 {
   "name": "MAHAFANTATRA-AI",
-  "short_name": "MAHAFANTATRA",
-  "description": "Mianara amin'ny teny Malagasy",
-  "start_url": ".",
+  "short_name": "MAHAFANTATRA-AI",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "orientation": "portrait",
+  "description": "AI Malagasy mitovy @ ChatGPT",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
       "sizes": "512x512",
       "type": "image/png"
     }
