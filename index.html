@@ -6,65 +6,60 @@
 <title>MAHAFANTATRA-AI</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0f172a;color:white;height:100dvh;display:flex;flex-direction:column}
-header{background:#1e293b;padding:14px 16px;display:flex;align-items:center;gap:10px}
-header .logo{width:38px;height:38px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-header b{font-size:17px} header small{color:#94a3b8;display:block;font-size:12px}
-#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
-.msg{max-width:85%;padding:12px 15px;border-radius:18px;line-height:1.5;font-size:15px;white-space:pre-wrap}
-.user{background:#2563eb;align-self:flex-end}
-.bot{background:#1e293b;align-self:flex-start;border:1px solid #334155}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
-.chips button{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:7px 12px;border-radius:20px;font-size:13px}
-.input-area{display:flex;gap:8px;padding:12px;background:#1e293b}
-input{flex:1;padding:13px 15px;border-radius:25px;border:1px solid #334155;background:#0f172a;color:white;outline:none;font-size:15px}
-#send{background:#22c55e;border:none;width:48px;height:48px;border-radius:50%;font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f172a;color:#fff;font-family:system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header{background:#1e293b;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #334155}
+.logo{width:42px;height:42px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+header h1{font-size:18px}
+header p{font-size:12px;color:#94a3b8}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:12px 14px;border-radius:18px;line-height:1.5;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.me{background:#2563eb;align-self:flex-end;border-bottom-right-radius:4px}
+.ai{background:#1e293b;align-self:flex-start;border-bottom-left-radius:4px;border:1px solid #334155}
+.typing{color:#94a3b8;font-style:italic}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 8px}
+.quick button{background:#1e293b;border:1px solid #334155;color:#fff;padding:8px 12px;border-radius:20px;font-size:13px}
+.input-area{display:flex;gap:8px;padding:12px;background:#1e293b;border-top:1px solid #334155}
+input{flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:12px 16px;border-radius:25px;outline:none;font-size:15px}
+#send{background:#22c55e;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="logo">🧠</div><div><b>MAHAFANTATRA-AI</b><small>En ligne • Mianara amin'ny teny Malagasy</small></div></header>
+<header><div class="logo">🧠</div><div><h1>MAHAFANTATRA-AI</h1><p><span class="dot"></span> En ligne • Mianara amin'ny teny Malagasy • Mila Data</p></div></header>
 <div id="chat"></div>
-<div class="chips">
-<button onclick="ask('Inona ny renivohitr\'i Madagasikara?')">🏛️ Renivohitra</button>
-<button onclick="ask('Inona ny AI?')">🤖 Inona ny AI?</button>
-<button onclick="ask('5 + 5 = ?')">➗ Matematika</button>
-<button onclick="ask('Iza no filoha any Chine?')">🇨🇳 Filoha Chine</button>
+<div class="quick">
+<button onclick="ask('Inona ny renivohitry Madagasikara?')">🏛️ Renivohitra</button>
+<button onclick="ask('Hazavao amiko ny AI')">🤖 Inona ny AI?</button>
+<button onclick="ask('Omeo lesona Matematika')">➗ Matematika</button>
+<button onclick="ask('Iza no filohan\'i Chine?')">🇨🇳 Filoha Chine</button>
+<button onclick="ask('Omeo lesona Anglais')">🇬🇧 Anglais</button>
 </div>
-<div class="input-area">
-<input id="input" placeholder="Anontanio ahy..." onkeypress="if(event.key==='Enter')send()">
-<button id="send" onclick="send()">➤</button>
-</div>
+<div class="input-area"><input id="input" placeholder="Anontanio ahy zavatra rehetra..." onkeydown="if(event.key==='Enter')send()"><button id="send" onclick="send()">➤</button></div>
 <script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 const chat=document.getElementById('chat');
 const input=document.getElementById('input');
-function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+add('Salama! 😊 Faly mahita anao. Izaho MAHAFANTATRA-AI, mitovy @ ChatGPT izao! Anontanio ahy zavatra rehetra - Tantara, Siansa, Matematika, Anglais, na inona na inona! Mila Data Mobile aho vao miasa.','ai');
 function ask(q){input.value=q;send()}
-addMsg("Salama! 👋 Izaho MAHAFANTATRA-AI.\n\nAnontanio ahy na inona na inona: lesona, renivohitra, filoha, matematika, siansa, tantara...","bot");
-function getAnswer(q){
-q=q.toLowerCase();
-if(q.includes("salama")||q.includes("bonjour")||q.includes("hello")) return "Salama! 😊 Faly mahita anao. Inona no tianao ho fantatra androany?";
-if(q.includes("iza ianao")||q.includes("anarana")) return "Izaho MAHAFANTATRA-AI, namana hanampy anao hianatra amin'ny teny Malagasy. 🧠";
-if(q.includes("madagasikara")&&q.includes("renivohitra")) return "Ny renivohitr'i Madagasikara dia ANTANANARIVO. 🇲🇬 Renivohitra lehibe indrindra eto Madagasikara izy.";
-if(q.includes("france")) return "Ny renivohitr'i France dia PARIS. 🇫🇷 Tanàna malaza amin'ny Tour Eiffel.";
-if(q.includes("chine")||q.includes("china")){if(q.includes("filoha")||q.includes("president")) return "Ny filoha any Chine dia XI JINPING. 🇨🇳 Filoha nanomboka tamin'ny 2013 izy."; return "Ny renivohitr'i Chine dia BEIJING. 🇨🇳 Firenena be mponina indrindra faharoa eran-tany."}
-if(q.includes("usa")||q.includes("amerique")) return "Ny renivohitr'i USA dia WASHINGTON D.C. 🇺🇸";
-if(q.includes("ai")) return "Ny AI dia teknolojia mampianatra ny solosaina hieritreritra otrany olombelona. Ohatra: ChatGPT, Gemini. 🤖";
-if(q.includes("biby")||q.includes("varika")) return "Ny varika dia biby tsy hita afa-tsy eto Madagasikara! 🐒 Misy karazany 100 mahery.";
-let m=q.match(/(\d+)\s*([\+\-\*\/x])\s*(\d+)/);
-if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2],r=op==='+'?a+b:op==='-'?a-b:op==='*'||op==='x'?a*b:a/b;return `Valiny: ${a} ${op} ${b} = ${r} ✅`}
-if(q.includes("misaotra")||q.includes("merci")) return "Tsy misy fisaorana! 😊 Anontanio foana raha misy tsy azo.";
-return "Fanontaniana mahaliana! 🤔\n\nAndramo anontanio momba ny:\n• Renivohitra (Madagasikara, France, Chine...)\n• Filoha (Chine, USA...)\n• Matematika (ohatra: 5+5)\n• Inona ny AI?\n• Biby eto Madagasikara";
+async function send(){
+  const q=input.value.trim(); if(!q) return;
+  add(q,'me'); input.value='';
+  const typing=add('Mieritreritra... 🤔','ai typing');
+  try{
+    const prompt="Ianao dia MAHAFANTATRA-AI, mpampianatra malagasy tsara fanahy. Valio amin'ny teny Malagasy tsotra sy mazava foana, fohy fa feno. Fanontaniana: "+q;
+    const res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt)+"?model=openai",{headers:{Accept:"text/plain"}});
+    if(!res.ok) throw new Error('err');
+    let ans=await res.text();
+    if(!ans||ans.length<3) throw new Error('vide');
+    typing.remove(); add(ans,'ai');
+  }catch(e){
+    typing.remove();
+    add('Miala tsiny! 😅 Tsy afaka nifandray @ AI aho izao. Jereo raha misy Data Mobile ianao, dia andramo indray.\n\nAndramo anontanio momba ny:\n• Renivohitra (Madagasikara, France, Chine...)\n• Filoha (Chine, USA...)\n• Matematika (ohatra: 5+5)\n• Inona ny AI?\n• Biby eto Madagasikara','ai');
+  }
 }
-function send(){
-let q=input.value.trim();if(!q)return;
-addMsg(q,"user");input.value="";
-let t=addMsg("Manoratra...","bot");
-setTimeout(()=>{t.remove();addMsg(getAnswer(q),"bot")},700);
-}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 </script>
 </body>
-  </html>
+                          </html>
