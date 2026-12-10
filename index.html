@@ -33,42 +33,4 @@ input{flex:1;background:#0f172a;border:1px solid #334155;color:#fff;padding:12px
 <button onclick="ask('Iza no ranomasina lehibe indrindra?')">🌊 Ranomasina</button>
 <button onclick="ask('Hazavao amiko ny AI')">🤖 Inona ny AI?</button>
 <button onclick="ask('Omeo lesona Matematika')">➗ Matematika</button>
-<button onclick="ask('Inona ny renivohitry Chine?')">🇨🇳 Chine</button>
-<button onclick="ask('Omeo lesona Anglais')">🇬🇧 Anglais</button>
-</div>
-<div class="input-area"><input id="input" placeholder="Anontanio ahy zavatra rehetra..." onkeydown="if(event.key==='Enter')send()"><button id="send" onclick="send()">➤</button></div>
-<script>
-const chat=document.getElementById('chat');
-const input=document.getElementById('input');
-function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-add('Salama! 😊 Izaho MAHAFANTATRA-AI, mitovy @ ChatGPT! Anontanio ahy zavatra rehetra!','ai');
-function ask(q){input.value=q;send()}
-async function callAI(q){
-  const sys="Ianao dia mpampianatra Malagasy tsara fanahy. Valio amin'ny teny Malagasy tsotra sy fohy fa feno. Fanontaniana: ";
-  // Andramo 1: POST OpenAI
-  try{
-    const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"user",content:sys+q}],max_tokens:500})});
-    if(r.ok){const j=await r.json(); const t=j.choices?.[0]?.message?.content; if(t) return t;}
-  }catch(e){}
-  // Andramo 2: GET tsotra
-  const r2=await fetch("https://text.pollinations.ai/"+encodeURIComponent(sys+q));
-  if(!r2.ok) throw new Error('err');
-  return await r2.text();
-}
-async function send(){
-  const q=input.value.trim(); if(!q) return;
-  add(q,'me'); input.value='';
-  const typing=add('Mieritreritra... 🤔','ai typing');
-  try{
-    let ans=await callAI(q);
-    if(!ans||ans.length<3) throw new Error('vide');
-    typing.remove(); add(ans,'ai');
-  }catch(e){
-    typing.remove();
-    add('Miala tsiny! 😅 Mbola be olona mampiasa ny AI maimaimpoana. Andramo indray afaka 10 segondra. Jereo raha misy Data ianao.','ai');
-  }
-}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
-</script>
-</body>
-</html>
+<button onclick="ask('Inona ny reniv
