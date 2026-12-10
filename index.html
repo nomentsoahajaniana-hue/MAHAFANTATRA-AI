@@ -57,4 +57,14 @@ if(q.includes("biby")||q.includes("varika")) return "Ny varika dia biby tsy hita
 let m=q.match(/(\d+)\s*([\+\-\*\/x])\s*(\d+)/);
 if(m){let a=parseFloat(m[1]),b=parseFloat(m[3]),op=m[2],r=op==='+'?a+b:op==='-'?a-b:op==='*'||op==='x'?a*b:a/b;return `Valiny: ${a} ${op} ${b} = ${r} ✅`}
 if(q.includes("misaotra")||q.includes("merci")) return "Tsy misy fisaorana! 😊 Anontanio foana raha misy tsy azo.";
-return "
+return "Fanontaniana mahaliana! 🤔\n\nAndramo anontanio momba ny:\n• Renivohitra (Madagasikara, France, Chine...)\n• Filoha (Chine, USA...)\n• Matematika (ohatra: 5+5)\n• Inona ny AI?\n• Biby eto Madagasikara";
+}
+function send(){
+let q=input.value.trim();if(!q)return;
+addMsg(q,"user");input.value="";
+let t=addMsg("Manoratra...","bot");
+setTimeout(()=>{t.remove();addMsg(getAnswer(q),"bot")},700);
+}
+</script>
+</body>
+  </html>
